@@ -1,0 +1,21 @@
+services:
+  uploader:
+    build: ./services/uploader-go
+    environment:
+      - CLOUDINARY_URL=${CLOUDINARY_URL}
+      - PORT=8080
+    ports:
+      - "8080:8080"
+
+  api:
+    build:
+      context: .
+      dockerfile: ./apps/api/Dockerfile
+    environment:
+      - UPLOADER_BASE_URL=http://uploader:8080
+      - QRIO_API_KEY=${QRIO_API_KEY}
+      - PORT=3000
+    ports:
+      - "3000:3000"
+    depends_on:
+      - uploader
